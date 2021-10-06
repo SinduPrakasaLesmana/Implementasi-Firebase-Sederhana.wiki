@@ -1,0 +1,433 @@
+*Technical Design Document*
+
+**[Incremental Game]**
+
+*Content version history*
+
+[cols=",,,",]
+|===
+|*Time* |*Ver* |*Author* |*Changes/improvement*
+
+|*10-09-2021* |0.0 |Sindu Prakasa Lesmana |Initial Document
+
+|*11-09-2021* |0.0 |Sindu Prakasa Lesmana |Gold, Resource, and Unlock
+Achievement
+
+|*03-10-2021* |0.1 |Sindu Prakasa Lesmana |Save/Load User Progress
+Local, Setup Firebase SDK, Save/Load User Progress Cloud, Setup and Fire
+Analytics.
+|===
+
+*Table of Content*
+
+about:blank[[.underline]#Template Version history1#]
+
+about:blank[[.underline]#Content version history2#]
+
+about:blank[[.underline]#Table of Content3#]
+
+about:blank[[.underline]#1Introduction4#]
+
+about:blank[[.underline]#2Technical Overview4#]
+
+____
+about:blank[[.underline]#2.1Target System Requirements4#]
+
+about:blank[[.underline]#2.2Tools Used4#]
+
+about:blank[[.underline]#2.3Engines & Middleware5#]
+
+about:blank[[.underline]#2.4File Format5#]
+
+about:blank[[.underline]#2.5Technical Code5#]
+____
+
+about:blank[[.underline]#3Technical Feature5#]
+
+____
+about:blank[[.underline]#3.1Feature A5#]
+
+about:blank[[.underline]#3.2Feature B6#]
+____
+
+about:blank[[.underline]#4Technical Design6#]
+
+____
+about:blank[[.underline]#4.1System Architecture6#]
+
+about:blank[[.underline]#4.2Class Diagram7#]
+
+about:blank[[.underline]#4.3Database Diagram8#]
+____
+
+about:blank[[.underline]#5Administrative Data8#]
+
+____
+about:blank[[.underline]#5.1Server8#]
+
+about:blank[[.underline]#5.2Database8#]
+
+about:blank[[.underline]#5.3Other8#]
+____
+
+about:blank[[.underline]#6Reusable Codes8#]
+
+____
+about:blank[[.underline]#6.1FB Module8#]
+
+about:blank[[.underline]#6.2Blablabla Module9#]
+____
+
+about:blank[[.underline]#7Other Notes9#]
+
+￼
+
+[arabic]
+. *Introduction*
+
+Incremental game adalah sebuah idle game yang dimana pemain hanya
+mendapatkan koin dengan cara didiamkan saja dan mengetuk layar atau
+mengetuk object dari game tersebut untuk meng-upgrade resource yang ada
+untuk terus memajukan progress gamenya. Game ini akan menggunakan elemen
+tap-tap yang berfungsi untuk menghasilkan gold yang dapat player gunakan
+untuk meng-upgrade resource atau memperkaya user.
+
+[arabic]
+. {blank}
++
+____
+*_Purpose & Objective_*
+____
+
+_Incremental game ditargetkan untuk user yang memiliki sedikit waktu
+luang, terutama penggemar idle game agar game ini dapat dimainkan di
+sela-sela kesibukan user._
+
+_Target dalam game ini adalah untuk mendapatkan gold sebanyak-banyaknya.
+Pemain akan mendapatkan gold dengan cara mengetuk object koin dan gold
+yang didapatkan bisa untuk meng-upgrade resource untuk level up dan
+unlock achievement untuk memajukan progress player._
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Project Scope_*
+____
+
+_Pada game ini akan di implementasikan fitur-fitur berikut :_
+
+* _Auto collect gold_
+* _Tap object_
+* _Upgrade resource_
+* _Unlock Achievement_
+* _Save/load user progress local_
+* _Save/load user progress cloud_
+
+[arabic, start=2]
+. *Technical Overview*
+[arabic]
+.. {blank}
++
+____
+*_Target System Requirements_*
+____
+
+*Platform/OS*: Android 4.1 API Level 16
+
+*RAM*: 512
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Tools Used_*
+____
+
+[cols=",,",]
+|===
+|*Users* |*Tool* |*Use*
+|*Prog* |Unity SDK |*firebase_unity_sdk_8.3.0*
+|*Prog* |Unity |*Ver 2018.3.3f1*
+|===
+
+[arabic, start=3]
+. {blank}
++
+____
+*_Engines & Middleware_*
+____
+
+Game ini akan dibuat dengan menggunakan Unity2D game engine.
+
+[arabic, start=4]
+. {blank}
++
+____
+*_File Format_*
+____
+
+[cols=",,",]
+|===
+|*File type* |*Extension* |*Description*
+|*Assets* |.png |Image Used In Game
+|*Code Script* |.cs |Game Script
+|===
+
+[arabic, start=5]
+. {blank}
++
+____
+*_Technical Code_*
+____
+[arabic]
+.. {blank}
++
+____
+*Technical specification*
+____
+
+[cols=",",]
+|===
+|*Type* |*Description*
+|*Platform:* |Android Mobile
+|*Programming language:* |C#
+|===
+
+[arabic, start=3]
+. *Technical Feature*
+[arabic]
+.. {blank}
++
+____
+*_Penambahan gold pada object coin dalam game_*
+____
+
+_Penjelasan fitur dan problem yang dihadapi, dan solusinya_
+
+Pada game, object coin berpengaruh pada penambahan gold, sehingga akan
+selalu bertambah setiap kali user mengetuk object coin pada game dan
+akan selalu bertambah setiap waktu yang ditentukan.
+
+[arabic]
+. {blank}
++
+____
+*Solution 1 - Game object tap area dari child canvas*
+____
+
+_Technical strategy untuk menyelesaikan fitur ini_
+
+Pada game object coin akan diberikan fungsi dari tap area, yang dimana
+pada tap area sudah tersedia script tap area yang nantinya game object
+coin dapat di ketuk oleh user.
+
+[arabic, start=2]
+. {blank}
++
+____
+*Solution 2 – Menambahkan script GameManager.cs*
+____
+
+_Technical strategy lainnya yang dapat digunakan untuk menyelesaikan
+fitur yang ada_
+
+Membuat script game manager yang akan berfungsi untuk mengatur add gold
+dan collect gold per-second.
+
+[arabic, start=3]
+. {blank}
++
+____
+*Selected Implementation*
+____
+
+_Solusi yang dipilih dan alasannya_
+
+Game object tap area yang sudah di beri script tap area digunakan untuk
+dapat membuat object coin dapat di ketuk oleh user dan menambahkan game
+object game manager untuk menyimpan script GameManager.cs yang fungsinya
+untuk mendapatkan gold setiap kali user mengetuk object coin dan
+mendapatkan gold per-second tergantung dari level resource-nya.
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Achievement_*
+____
+
+_Penjelasan fitur dan problem yang dihadapi, dan solusinya_
+
+Pada game incremental ini, kita akan menambahkan fitur achievement
+setiap kali user level up
+
+[arabic]
+. {blank}
++
+____
+*Solution 1 - Game object achievement pop up dari child canvas*
+____
+
+Pada game incremental tentunya akan lebih baik jika menambahkan fitur
+achievement dengan cara membuat game object achievement pop up yang
+dimana pada child achievement pop up akan diberi text header dan text
+title untuk memunculkan text yang nantinya akan muncul setiap kali user
+level up.
+
+[arabic, start=2]
+. {blank}
++
+____
+*Solution 2 – Menambahkan script AchievementController.cs*
+____
+
+_Membuat script achievement controller yang akan berfungsi untuk
+memunculkan text achievement setiap kali user level up._
+
+[arabic, start=3]
+. {blank}
++
+____
+*Selected Implementation*
+____
+
+_Game object achievement pop up yang sudah di beri script
+AchievementController.cs akan berfungsi untuk menampilkan text
+achievement dan mengatur kapan text tersebut ditampilkan sehingga jika
+ingin memunculkan text achievement, user harus melakukan upgrade
+resource untuk level up dan nantinya text achievement akan tampil setiap
+kali user melakukan upgrade resource untuk level up._
+
+*_3.3 Save/Load User Progress Local_*
+
+_Pada game incremental ini kita dapat melakukan menyimpan progress user
+pada local dan meneruskan progress local jika user Kembali kedalam
+game._
+
+*_3.3.1 Solution 1 – Menambahkan script UserProgressData.cs_*
+
+_Membuat script UserProgressData.cs yang digunakan untuk object
+menyimpan progress user._
+
+*_3.3.1 Solution 2 – Menambahkan script UserDataManager.cs_*
+
+Membuat script UserDataManager.cs yang digunakan untuk mengatur script
+dari UserProgressData.cs agar progress user dapat di load.
+
+*_3.3.3 Selected Implementation_*
+
+Membuat script UserProgressData.cs untuk object menyimpan progress user
+dan membuat script UserDataManager.cs yang digunakan untuk mengatur
+script dari UserProgressData.cs agar progress user dapat di load.
+
+*_3.4 Save/Load User Progress Cloud_*
+
+_Pada game incremental ini kita dapat melakukan menyimpan progress user
+pada cloud dan meneruskan progress cloud jika user Kembali kedalam
+game._
+
+*_3.4.1 Solution 1 – Setup storage dashboard_*
+
+_Setup storage dashboard pada firebase yang nantinya dapat digunakan
+untuk menyimpan progress user dan mengubah rulesnya menjadi allow read,
+write: agar semua user dapat mengakses secara public._
+
+*_3.4.2 Solution 2 – Upload progress to cloud_*
+
+Upload progress to cloud dengan cara menambahkan upload ke cloud pada
+fungsi save dan menambahkan parameter true pada pemanggilan save yang
+berada di script UserDataManager.cs dan ResourceController.cs
+
+*_3.3.3 Selected Implementation_*
+
+Setup storage dashboard yang dapat digunakan untuk menyimpan data
+progress user di firebase dan menambahkan upload ke cloud fungsi save
+dan menambahkan parameter true pada pemanggilan save yang berada di
+script UserDataManager.cs dan ResourceController.cs.
+
+[arabic, start=4]
+. *Technical Design*
+[arabic]
+.. {blank}
++
+____
+*_Class Diagram_*
+____
+
+image::https://github.com/SinduPrakasaLesmana/Implementasi-Firebase-Sederhana/blob/main/Wiki_images/Class%20Diagram.png[Image]
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Activity Diagram_*
+____
+
+____
+image::https://github.com/SinduPrakasaLesmana/Implementasi-Firebase-Sederhana/blob/main/Wiki_images/Activity%20Diagram%20Incremental.png[Image]
+____
+
+[arabic, start=5]
+. {blank}
++
+____
+*Administrative Data*
+____
+[arabic]
+.. {blank}
++
+____
+*_Server_*
+____
+
+[cols=",,",]
+|===
+|Item |Value |Note
+|Host IP |- |
+|Domain name |com.dilo.incrementalgame |
+|Username |sinduprakasa04@gmail.com |
+|Password |- |
+|===
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Database_*
+____
+
+[cols=",,",]
+|===
+|Item |Value |Note
+|Host IP |- |
+|Domain name |com.dilo.incrementalgame |
+|Server username |sinduprakasa04@gmail.com |
+|Sserver password |- |
+|DB username |- |
+|DB password |- |
+|===
+
+[arabic, start=3]
+. {blank}
++
+____
+*_Other_*
+____
+
+[cols=",,",]
+|===
+|Item |Value |Note
+|Google store account |[.underline]#-# |
+|Apple developer id |[.underline]#-# |
+|Username |- |
+|Password |- |
+|===
+
+[arabic, start=6]
+. *Other Notes*
+
+_Notes lain yang perlu dicatat dalam project yang ada._
+
+Tugas technical design document ini untuk memenuhi tugas Chapter 9 –
+Technical Design Document
